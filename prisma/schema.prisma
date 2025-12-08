@@ -45,6 +45,7 @@ model properties {
   // Media
   image_url     String                                    // main image
   images        Json?             @db.Json                // array of URLs for gallery
+  propertyImages PropertyImage[]
 
   // Beds / baths
   bedrooms      Int              @default(0) @db.SmallInt
@@ -71,4 +72,14 @@ model User {
   role      String   @default("admin")
   createdAt DateTime @default(now()) @db.Timestamptz(6)
   properties properties[]
+}
+
+model PropertyImage {
+  id          Int         @id @default(autoincrement())
+  property    properties  @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  propertyId  String      @db.Uuid
+  url         String
+  alt         String?
+  isPrimary   Boolean     @default(false)
+  createdAt   DateTime    @default(now()) @db.Timestamptz(6)
 }
